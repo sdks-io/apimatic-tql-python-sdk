@@ -1,10 +1,6 @@
 
 # Carrier
 
-Carrier details associated with this invoice.
-
-*This model accepts additional fields of type Any.*
-
 ## Structure
 
 `Carrier`
@@ -13,22 +9,21 @@ Carrier details associated with this invoice.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `name` | `str` | Optional | Legal or DBA name of the carrier. |
-| `dot_number` | `str` | Optional | USDOT number. |
-| `mc_number` | `str` | Optional | Motor Carrier (MC) number. |
-| `additional_properties` | `Dict[str, Any]` | Optional | - |
+| `carrier_name` | `str` | Optional | - |
+| `dot_number` | `str` | Optional | - |
+| `mc_number` | `str` | Optional | - |
+| `scac` | `str` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "name": "1107 Xpress Logistics Llc (ga)",
-  "dotNumber": "3736800",
-  "mcNumber": "1321257",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```python
+from freightfinancialswebhookingestionapi.models.carrier import Carrier
+
+carrier = Carrier(
+    carrier_name='carrierName0',
+    dot_number='dotNumber6',
+    mc_number='mcNumber0',
+    scac='scac2'
+)
 ```
 

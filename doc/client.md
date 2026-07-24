@@ -15,7 +15,6 @@ The following parameters are configurable for the API Client:
 | retry_methods | `Array of string` | The http methods on which retry is to be done. <br> **Default: ["GET", "PUT"]** |
 | proxy_settings | [`ProxySettings`](../doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
 | logging_configuration | [`LoggingConfiguration`](../doc/logging-configuration.md) | The SDK logging configuration for API calls |
-| client_credentials_auth_credentials | [`ClientCredentialsAuthCredentials`](auth/oauth-2-client-credentials-grant.md) | The credential object for OAuth 2 Client Credentials Grant |
 
 The API client can be initialized as follows:
 
@@ -24,23 +23,13 @@ The API client can be initialized as follows:
 ```python
 import logging
 
-from tqlotrfactoringdataexchange.configuration import Environment
-from tqlotrfactoringdataexchange.http.auth.oauth_2 import ClientCredentialsAuthCredentials
-from tqlotrfactoringdataexchange.logging.configuration.api_logging_configuration import LoggingConfiguration
-from tqlotrfactoringdataexchange.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
-from tqlotrfactoringdataexchange.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
-from tqlotrfactoringdataexchange.models.oauth_scope import OauthScope
-from tqlotrfactoringdataexchange.tqlotrfactoringdataexchange_client import TqlotrfactoringdataexchangeClient
+from freightfinancialswebhookingestionapi.configuration import Environment
+from freightfinancialswebhookingestionapi.freightfinancialswebhookingestionapi_client import FreightfinancialswebhookingestionapiClient
+from freightfinancialswebhookingestionapi.logging.configuration.api_logging_configuration import LoggingConfiguration
+from freightfinancialswebhookingestionapi.logging.configuration.api_logging_configuration import RequestLoggingConfiguration
+from freightfinancialswebhookingestionapi.logging.configuration.api_logging_configuration import ResponseLoggingConfiguration
 
-client = TqlotrfactoringdataexchangeClient(
-    client_credentials_auth_credentials=ClientCredentialsAuthCredentials(
-        oauth_client_id='OAuthClientId',
-        oauth_client_secret='OAuthClientSecret',
-        oauth_scopes=[
-            OauthScope.FACTORING_WRITE,
-            OauthScope.FACTORING_READ
-        ]
-    ),
+client = FreightfinancialswebhookingestionapiClient(
     environment=Environment.PRODUCTION,
     logging_configuration=LoggingConfiguration(
         log_level=logging.INFO,
@@ -57,15 +46,15 @@ client = TqlotrfactoringdataexchangeClient(
 ## Environment-Based Client Initialization
 
 ```python
-from tqlotrfactoringdataexchange.tqlotrfactoringdataexchange_client import TqlotrfactoringdataexchangeClient
+from freightfinancialswebhookingestionapi.freightfinancialswebhookingestionapi_client import FreightfinancialswebhookingestionapiClient
 
 # Specify the path to your .env file if it’s located outside the project’s root directory.
-client = TqlotrfactoringdataexchangeClient.from_environment(dotenv_path='/path/to/.env')
+client = FreightfinancialswebhookingestionapiClient.from_environment(dotenv_path='/path/to/.env')
 ```
 
 See the [Environment-Based Client Initialization](../doc/environment-based-client-initialization.md) section for details.
 
-## TQL <> OTR — Factoring Data Exchange Client
+## Freight Financials — Webhook Ingestion API Client
 
 The gateway for the SDK. This class acts as a factory for the Apis and also holds the configuration of the SDK.
 
@@ -73,9 +62,10 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 
 | Name | Description |
 |  --- | --- |
-| invoices | Gets InvoicesApi |
-| documents | Gets DocumentsApi |
 | assignments | Gets AssignmentsApi |
+| documents | Gets DocumentsApi |
+| freight_audit | Gets FreightAuditApi |
+| invoices | Gets InvoicesApi |
 | loads | Gets LoadsApi |
-| oauth_authorization | Gets OauthAuthorizationApi |
+| rating | Gets RatingApi |
 

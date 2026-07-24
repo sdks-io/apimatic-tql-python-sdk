@@ -1,10 +1,6 @@
 
 # Submit Invoice Response
 
-Acknowledgement that the invoice was accepted for processing.
-
-*This model accepts additional fields of type Any.*
-
 ## Structure
 
 `SubmitInvoiceResponse`
@@ -13,22 +9,32 @@ Acknowledgement that the invoice was accepted for processing.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `invoice_number` | `str` | Optional | The factoring company's invoice number (echoed back). |
-| `status` | [`InvoiceStatus`](../../doc/models/invoice-status.md) | Optional | Processing and payment status of an invoice. The lifecycle typically flows: `Received` → `Validating` → `Processing` → `Approved` → `NotPaid` → `Paid`. Branches include `AwaitingDocuments`, `PendingExceptions`, and `Rejected`. |
-| `received_at` | `datetime` | Optional | UTC timestamp indicating when the invoice was received. |
-| `additional_properties` | `Dict[str, Any]` | Optional | - |
+| `data` | [`SubmitInvoiceResponseData`](../../doc/models/submit-invoice-response-data.md) | Optional | - |
+| `errors` | `List[str]` | Optional | - |
+| `is_success` | `bool` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "invoiceNumber": "FC-INV-2026-00987",
-  "status": "Received",
-  "receivedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```python
+import dateutil.parser
+import jsonpickle
+
+from freightfinancialswebhookingestionapi.models.submit_invoice_response import SubmitInvoiceResponse
+from freightfinancialswebhookingestionapi.models.submit_invoice_response_data import SubmitInvoiceResponseData
+
+submit_invoice_response = SubmitInvoiceResponse(
+    data=SubmitInvoiceResponseData(
+        invoice_number='invoiceNumber0',
+        received_at=dateutil.parser.parse('2016-03-13T12:52:32.123Z'),
+        status=78,
+        additional_properties={
+            'exampleAdditionalProperty': jsonpickle.decode('{"key1":"val1","key2":"val2"}')
+        }
+    ),
+    errors=[
+        'errors1'
+    ],
+    is_success=False
+)
 ```
 

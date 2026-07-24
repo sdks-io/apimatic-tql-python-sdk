@@ -1,10 +1,6 @@
 
 # Invoice Status Response
 
-Current processing state of an invoice, including any outstanding exceptions that require resolution.
-
-*This model accepts additional fields of type Any.*
-
 ## Structure
 
 `InvoiceStatusResponse`
@@ -13,37 +9,47 @@ Current processing state of an invoice, including any outstanding exceptions tha
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `load_number` | `str` | Optional | The TQL load number this invoice was submitted against. |
-| `invoice_number` | `str` | Optional | The factoring company's invoice number. |
-| `status` | [`InvoiceStatus`](../../doc/models/invoice-status.md) | Optional | Processing and payment status of an invoice. The lifecycle typically flows: `Received` → `Validating` → `Processing` → `Approved` → `NotPaid` → `Paid`. Branches include `AwaitingDocuments`, `PendingExceptions`, and `Rejected`. |
-| `received_at` | `datetime` | Optional | UTC timestamp when the invoice was received. |
-| `completed_at` | `datetime` | Optional | UTC timestamp when processing completed (null if still in progress). |
-| `total_charge_amount` | `float` | Optional | Sum of all charge amounts on the invoice. |
-| `currency` | `str` | Optional | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency code. |
-| `documents` | [`List[DocumentType]`](../../doc/models/document-type.md) | Optional | Documents uploaded and linked to this invoice. Each entry indicates the document type. Empty array means no documents have been received yet. |
-| `exceptions` | [`List[InvoiceException]`](../../doc/models/invoice-exception.md) | Optional | Outstanding exceptions that need resolution. Empty array means no issues. |
-| `additional_properties` | `Dict[str, Any]` | Optional | - |
+| `data` | [`InvoiceStatusResponseData`](../../doc/models/invoice-status-response-data.md) | Optional | - |
+| `errors` | `List[str]` | Optional | - |
+| `is_success` | `bool` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "status": "Received",
-  "totalChargeAmount": 2750,
-  "currency": "USD",
-  "documents": [
-    "BillOfLading",
-    "ProofOfDelivery",
-    "RateConfirmation"
-  ],
-  "loadNumber": "loadNumber8",
-  "invoiceNumber": "invoiceNumber4",
-  "receivedAt": "2016-03-13T12:52:32.123Z",
-  "completedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```python
+import dateutil.parser
+import jsonpickle
+
+from freightfinancialswebhookingestionapi.models.invoice_issue import InvoiceIssue
+from freightfinancialswebhookingestionapi.models.invoice_status_response import InvoiceStatusResponse
+from freightfinancialswebhookingestionapi.models.invoice_status_response_data import InvoiceStatusResponseData
+
+invoice_status_response = InvoiceStatusResponse(
+    data=InvoiceStatusResponseData(
+        completed_at=dateutil.parser.parse('2016-03-13T12:52:32.123Z'),
+        currency='currency0',
+        documents=[
+            125,
+            126,
+            127
+        ],
+        issues=[
+            InvoiceIssue(
+                code='code6',
+                created_at=dateutil.parser.parse('2016-03-13T12:52:32.123Z'),
+                exception_id='0000139c-0000-0000-0000-000000000000',
+                field='field2',
+                message='message8'
+            )
+        ],
+        invoice_number='invoiceNumber0',
+        additional_properties={
+            'exampleAdditionalProperty': jsonpickle.decode('{"key1":"val1","key2":"val2"}')
+        }
+    ),
+    errors=[
+        'errors7'
+    ],
+    is_success=False
+)
 ```
 

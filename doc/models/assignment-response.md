@@ -1,10 +1,6 @@
 
 # Assignment Response
 
-Acknowledgement that the assignment was recorded.
-
-*This model accepts additional fields of type Any.*
-
 ## Structure
 
 `AssignmentResponse`
@@ -13,34 +9,40 @@ Acknowledgement that the assignment was recorded.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `assignment_id` | `uuid\|str` | Optional | System-generated unique identifier for this assignment record. |
-| `carrier` | [`Carrier1`](../../doc/models/carrier-1.md) | Optional | Carrier that was assigned/unassigned. |
-| `status` | [`AssignmentStatus`](../../doc/models/assignment-status.md) | Optional | Whether the factoring company is assigned to or unassigned from the carrier. |
-| `effective_date` | `date` | Optional | The effective date that was recorded. |
-| `recorded_at` | `datetime` | Optional | UTC timestamp when TQL recorded this assignment. |
-| `additional_properties` | `Dict[str, Any]` | Optional | - |
+| `data` | [`AssignmentResponseData`](../../doc/models/assignment-response-data.md) | Optional | - |
+| `errors` | `List[str]` | Optional | - |
+| `is_success` | `bool` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "status": "Assigned",
-  "effectiveDate": "2026-04-24",
-  "assignmentId": "0000124e-0000-0000-0000-000000000000",
-  "carrier": {
-    "carrierName": "carrierName0",
-    "mcNumber": "mcNumber0",
-    "dotNumber": "dotNumber6",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
-  },
-  "recordedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```python
+import dateutil.parser
+import jsonpickle
+
+from freightfinancialswebhookingestionapi.models.assignment_response import AssignmentResponse
+from freightfinancialswebhookingestionapi.models.assignment_response_data import AssignmentResponseData
+from freightfinancialswebhookingestionapi.models.carrier import Carrier
+
+assignment_response = AssignmentResponse(
+    data=AssignmentResponseData(
+        assignment_id='00000754-0000-0000-0000-000000000000',
+        carrier=Carrier(
+            carrier_name='carrierName0',
+            dot_number='dotNumber6',
+            mc_number='mcNumber0',
+            scac='scac2'
+        ),
+        effective_date=dateutil.parser.parse('2016-03-13').date(),
+        recorded_at=dateutil.parser.parse('2016-03-13T12:52:32.123Z'),
+        status=78,
+        additional_properties={
+            'exampleAdditionalProperty': jsonpickle.decode('{"key1":"val1","key2":"val2"}')
+        }
+    ),
+    errors=[
+        'errors9'
+    ],
+    is_success=False
+)
 ```
 
